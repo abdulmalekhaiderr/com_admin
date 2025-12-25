@@ -1,0 +1,45 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter_ringtone_player/flutter_ringtone_player.dart';
+import 'package:get/get.dart';
+requestPermissionNotification()async{
+
+  NotificationSettings settings = await FirebaseMessaging.instance.requestPermission(
+    alert: true,
+    announcement: false,
+    badge: true,
+    carPlay: false,
+    criticalAlert: false,
+    provisional: false,
+    sound: true,
+  );
+}
+
+fcmconfig(){
+
+  FirebaseMessaging.onMessage.listen((message){
+    print("notification =======================");
+    print(message.notification!.title);
+    print(message.notification!.body);
+    FlutterRingtonePlayer().playNotification();
+    refreshPageNotification(message.data);
+    Get.snackbar(message.notification!.title!, message.notification!.body!);
+  });
+}
+
+refreshPageNotification(data)async{
+  print("data['type']=====================");
+  print(data['type']);
+  print("data['data']=================");
+  print(data['data']);
+  print("refesh =========");
+  // // print()
+  if(Get.currentRoute=="/orderpending" &&   data['data']=="order"){
+    print("======================== in if ");
+    print(Get.currentRoute);
+    // OrdersPendingController controller =Get.put(OrdersPendingController());
+    // controller.refeshOrder();
+
+  }
+
+
+}
